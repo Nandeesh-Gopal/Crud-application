@@ -5,31 +5,33 @@ function App() {
   const [Gender,setGender]=useState("");
   const [age,setage]=useState(0);
   const [dept,setDept]=useState("");
+  const [email,setEmail]=useState("");
    async function handlesubmit(e){
     e.preventDefault();
     console.log("submit clicked")
-    // const res=await fetch("http://localhost:3000/post",{
-    //   method:"POST",
-    //   header:{"content-Type" :"application/json"},
-    //   body:JSON.stringify({
-    //     name:name,
-    //     gender:Gender,
-    //     age:age,
-    //     dept:dept
-    //   })});
-    // console.log(res)
+    const res=await fetch("http://localhost:3000/post",{
+       method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({
+         name:name,
+         gender:Gender,
+         age:age,
+         dept:dept
+       })});
+     console.log(res)
 }
   return (
     <>
       <h1>Hello</h1>
       <h3>Enter your Details</h3>
       <>{name}</>
-      <form>
+      <form onSubmit={handlesubmit}>
         <input type="text" placeholder="Name" value={name} onChange={(e)=>setname(e.target.value)} /><br></br>
         <input type="text" placeholder="Gender (M/F)" value={Gender} onChange={(e)=>setGender(e.target.value)} /><br></br>
-        <input type="number" placeholder="age" value={age} onChange={(e)=>setage(e.target.value)} /><br></br>
+        <input type="number" placeholder="age" value={age} onChange={(e)=>setage(Number(e.target.value))} /><br></br>
+        <input type="text" placeholder="email" value={email} onChange={(e)=>setEmail(e.target.value)}/><br></br>
         <input type="text" placeholder="Dept" value={dept} onChange={(e)=>setDept(e.target.value)} /><br></br>
-        <button onClick={handlesubmit}>submit</button>
+        <button type="submit">submit</button>
       </form>
     </>
   )

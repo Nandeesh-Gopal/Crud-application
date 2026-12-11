@@ -9,6 +9,7 @@ const db= mysql.createConnection({
 
 db.connect((err)=>{
     if(err){
+        console.log("Error connecting to database");
         console.log(err);
     }
     else{
