@@ -13,7 +13,7 @@ db.connect((err)=>{
         console.log(err);
     }
     else{
-    console.log("successfull");}
+    console.log("db connection successful");}
 })
 
 module.exports=db;

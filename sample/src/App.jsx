@@ -7,14 +7,16 @@ function App() {
   const [dept,setDept]=useState("");
   const [email,setEmail]=useState("");
    async function handlesubmit(e){
+    console.log(e);
     e.preventDefault();
     console.log("submit clicked")
-    const res=await fetch("http://localhost:3000/post",{
+    const res= await fetch("http://localhost:3000/post",{
        method:"POST",
        headers:{"Content-Type":"application/json"},
        body:JSON.stringify({
          name:name,
          gender:Gender,
+         email:email,
          age:age,
          dept:dept
        })});
