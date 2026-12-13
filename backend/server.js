@@ -22,17 +22,28 @@
         db.query(sql,[name,age,gender,dept,email],(err,result)=>{
             if(err){
                 console.log(err);
-                return res.status(500).send("Database error");
-            }
-            else{
-                console.log(result);
-            }
+                return res.status(500).send(err.sqlMessage);
+            }res.status(200).send(result);
+            return
         })
-        res.status(200).send("Data inserted successfully");
-        return;
+        
     });
-    app.post("/get",(req,res)=>{
-        const name=req.body.name;
+    app.get("/get",(req,res)=>{
+        console.log("Get request given");
+        const name=null;
+        if(name==null){
+            db.query("select * from sample",(err,result)=>{
+                if(err){
+                    console.log(err)
+                    res.send(err)
+                    return
+                }
+                console.log(result)
+                res.send(result)
+                return
+
+            })
+        }
         const sql= "select * from sample where name = ?"
         db.query(sql,[name],(err,result)=>{
             if(err){

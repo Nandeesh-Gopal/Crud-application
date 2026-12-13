@@ -28,11 +28,11 @@ function App() {
       <h3>Enter your Details</h3>
       <>{name}</>
       <form onSubmit={handlesubmit}>
-        <input type="text" placeholder="Name" value={name} onChange={(e)=>setname(e.target.value)} /><br></br>
-        <input type="text" placeholder="Gender (M/F)" value={Gender} onChange={(e)=>setGender(e.target.value)} /><br></br>
-        <input type="number" placeholder="age" value={age} onChange={(e)=>setage(Number(e.target.value))} /><br></br>
-        <input type="text" placeholder="email" value={email} onChange={(e)=>setEmail(e.target.value)}/><br></br>
-        <input type="text" placeholder="Dept" value={dept} onChange={(e)=>setDept(e.target.value)} /><br></br>
+        <input type="text" placeholder="Name" onChange={(e)=>setname(e.target.value)} /><br></br>
+        <input type="text" placeholder="Gender (M/F)" onChange={(e)=>setGender(e.target.value)} /><br></br>
+        <input type="number" placeholder="age" onChange={(e)=>setage(Number(e.target.value))} /><br></br>
+        <input type="text" placeholder="email" onChange={(e)=>setEmail(e.target.value)}/><br></br>
+        <input type="text" placeholder="Dept" onChange={(e)=>setDept(e.target.value)} /><br></br>
         <button type="submit">submit</button>
       </form>
     </>
