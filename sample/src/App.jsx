@@ -1,42 +1,24 @@
-import { useState } from "react"
+import Nav from './pages/Nav.jsx'
+import loggedin from './pages/Loggedin'
+import { useState } from 'react'
 
-function App() {
-  const [name,setname]=useState("");
-  const [Gender,setGender]=useState("");
-  const [age,setage]=useState(0);
-  const [dept,setDept]=useState("");
-  const [email,setEmail]=useState("");
-   async function handlesubmit(e){
-    console.log(e);
-    e.preventDefault();
-    console.log("submit clicked")
-    const res= await fetch("http://localhost:3000/post",{
-       method:"POST",
-       headers:{"Content-Type":"application/json"},
-       body:JSON.stringify({
-         name:name,
-         gender:Gender,
-         email:email,
-         age:age,
-         dept:dept
-       })});
-     console.log(res)
-}
-  return (
-    <>
-      <h1>Hello</h1>
-      <h3>Enter your Details</h3>
-      <>{name}</>
-      <form onSubmit={handlesubmit}>
-        <input type="text" placeholder="Name" onChange={(e)=>setname(e.target.value)} /><br></br>
-        <input type="text" placeholder="Gender (M/F)" onChange={(e)=>setGender(e.target.value)} /><br></br>
-        <input type="number" placeholder="age" onChange={(e)=>setage(Number(e.target.value))} /><br></br>
-        <input type="text" placeholder="email" onChange={(e)=>setEmail(e.target.value)}/><br></br>
-        <input type="text" placeholder="Dept" onChange={(e)=>setDept(e.target.value)} /><br></br>
-        <button type="submit">submit</button>
-      </form>
-    </>
-  )
-}
+export default function App() {
+    const [name,setname]=useState("");
+    const [email,setemail]=useState("");
+    return(
+        <>
+            <Nav/>
+            { loggedin() ? (<>hello {localStorage.getItem("username")}</>):(<></>)
+            }
+            <h1>Welcome to Employee Management System</h1>
 
-export default App
+            <>In the below boxes when i click clear in the first box it doesnt clear , but second works because the value is controlled</><br></br>
+            <input onChange={(e)=>setname(e.target.value)} />
+            <button onClick={()=>setname("")}>Clear</button>
+            <h1>{name}</h1>
+            <input value={email} onChange={(e)=>setemail(e.target.value)} />
+            <button onClick={()=>setemail("")}>Clear</button>
+            <h1>{email}</h1>
+        </>
+    )
+}

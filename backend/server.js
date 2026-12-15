@@ -8,33 +8,58 @@
         res.send('Hello World!');
     });
     app.get("/alldata",(req,res)=>{
-        const sql="select * from sample";
+        const sql="select * from sampe";
         db.query(sql,(err,result)=>{
             if(err){
-                return res.send(result);
+                console.log("get request failure");
+                return res.send("err while query "+result);
             }
             return res.status(200).json(result);
         })
     })
-    app.post('/post',(req,res)=>{
-        const {name,age,gender,dept,email}=req.body;
-        const sql="insert into sample (name,age,gender,dept,email) values (?,?,?,?,?)";
-        db.query(sql,[name,age,gender,dept,email],(err,result)=>{
+    app.post('/adduser',(req,res)=>{
+        const {name,age,gender,dept,email,password}=req.body;
+        const sql="insert into sample (name,age,gender,dept,email,password) values (?,?,?,?,?,?)";
+        db.query(sql,[name,age,gender,dept,email,password],(err,result)=>{
             if(err){
                 console.log(err);
-                return res.status(500).send(err.sqlMessage);
-            }res.status(200).send(result);
+                return res.status(500).json({success:false, message: err.sqlMessage });
+            }
+            console.log("Data Inserted Successfully and Logged in successfully")
+            res.status(200).json({ success:true,message: "Data Inserted successfully and Logged in successfully" });
             return
         })
         
     });
+
+    app.post('/login',(req,res)=>{
+        const {email,password}=req.body;
+        db.query("select name,password from sample where email=?",[email],(err,result)=>{
+            if(err){
+                console.log(err);
+                return res.json({msg:err.sqlMessage})
+            }
+            if(result.length==0){
+                return res.json({msg:"User not found"})
+            }
+            if(result[0].password==password){
+                console.log(result)
+                return res.json({"name":result[0].name,"loggedin":true, "msg":"User entered correct password"})
+            }
+
+            else{
+                return res.json({msg:"Wrong Password"})
+            }
+        })
+
+    })
     app.get("/get",(req,res)=>{
         console.log("Get request given");
-        const name=null;
+        const {name}=req.body;
         if(name==null){
             db.query("select * from sample",(err,result)=>{
                 if(err){
-                    console.log(err)
+                    console.log("")
                     res.send(err)
                     return
                 }
@@ -43,6 +68,8 @@
                 return
 
             })
+        }else{
+            console.log(name);
         }
         const sql= "select * from sample where name = ?"
         db.query(sql,[name],(err,result)=>{
@@ -52,13 +79,22 @@
                 result.status(500).send(err)
                 return
             }
+            console.log("Query success")
+            console.log(result)
             res.status(200).send(result[0])
             return;
         })
     
     })
     app.put("/update",(req,res)=>{
-        const data=req.body;
+        const {email,name}=req.body;
+        db.query("update sample set name= ? where email =?",(name,email),(err,res)=>{
+            if(err){
+                console.log(err);
+                return res.send("err while updating the name");
+            }
+            return res.send("Updating the name was success")
+        })
         
     });
     app.listen(3000, () => {
