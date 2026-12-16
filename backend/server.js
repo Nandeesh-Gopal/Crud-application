@@ -100,3 +100,70 @@
     app.listen(3000, () => {
         console.log('Server is running on port 3000');
     });
+
+    app.get("/students", (req, res) => {
+        const sql = "SELECT * FROM student";
+        db.query(sql, (err, result) => {
+            if (err) {
+                console.log("Error fetching students:", err);
+                return res.status(500).json({ error: "Error fetching students" });
+            }
+            return res.json(result);
+        });
+    });
+
+    app.post("/addstudent",(req,res)=>{
+        const {name,age,dept}=req.body;
+        const sql= "insert into student (name,age,dept) values (?,?,?)";
+        db.query(sql,[name,age,dept],(err,result)=>{
+            if(err){
+                console.log("Error While Adding Student record");
+                return res.json({status:"failed",msg: err})
+            }
+            return res.json({status:"success",msg:"Successfull insertion"})
+        })
+    })
+
+    app.put("/updateStudent/:id", (req, res) => {
+
+    const { id } = req.params;
+    const { name, age, dept } = req.body;
+
+    db.query(
+        "UPDATE student SET name=?, age=?, dept=? WHERE id=?",
+        [name, age, dept, id],
+        (err, result) => {
+
+            if (err) {
+                return res.json({
+                    status: "failed",
+                    msg: err.message
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    status: "failed",
+                    msg: "Student not found"
+                });
+            }
+
+            res.json({
+                status: "success",
+                msg: "Student updated successfully"
+            });
+        }
+    );
+});
+
+app.delete("/deletestudent/:id",(req,res)=>{
+    const {id}=req.params;
+    const sql="delete from student where id=?";
+    db.query(sql,[id],(err,result)=>{
+        if(err){
+            console.log(err);
+            return res.json({msg:"err while deleting the record"})
+        }
+        return res.json({msg:"Record deletion successfull"})
+    })
+})

@@ -1,7 +1,7 @@
 import Nav from "./Nav.jsx"
+
 export default function Dashboard(){
     const username = localStorage.getItem("username");
-    
     return(
         <>
             <Nav/>

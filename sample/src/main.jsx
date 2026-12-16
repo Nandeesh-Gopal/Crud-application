@@ -8,6 +8,8 @@ import {BrowserRouter, Route, Routes} from "react-router-dom"
 import Alldata from './pages/alldata.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import DynamicForm from './pages/DynamicForm.jsx'
+import Student from './pages/Student.jsx'
+import Useeffect from './pages/useeffect.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -17,9 +19,11 @@ createRoot(document.getElementById('root')).render(
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dynamicform" element={<DynamicForm/>}/>
+        <Route path="/useeffect" element={<Useeffect/>}/>
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/alldata" element={<Alldata />} />
+          <Route path="/student" element={<Student />} />
         </Route>
       </Routes>
     </BrowserRouter>

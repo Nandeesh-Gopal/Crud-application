@@ -25,7 +25,12 @@ export default function Nav() {
                     {!isLoggedIn ?(
                     <Button color="white" component={Link} to="/login">Login</Button>):( <>
                         <Button color="white" onClick={() => {handleLogout()}}>Logout</Button>
-                        <Button color="white" component={Link} to="/dashboard">Dashboard</Button></>)
+                        <Button color="white" component={Link} to="/dashboard">Dashboard</Button>
+                        <Button color="white" component={Link} to="/student">Student</Button>
+                        <Button color="white" component={Link} to="/dynamicform">Dynamic form</Button>
+                        </>
+
+                    )
 }
                     </div>
                     </Toolbar>
