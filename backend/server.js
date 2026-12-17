@@ -113,14 +113,22 @@
     });
 
     app.post("/addstudent",(req,res)=>{
-        const {name,age,dept}=req.body;
-        const sql= "insert into student (name,age,dept) values (?,?,?)";
-        db.query(sql,[name,age,dept],(err,result)=>{
+        db.query("show columns from student",(err,result)=>{
             if(err){
-                console.log("Error While Adding Student record");
-                return res.json({status:"failed",msg: err})
+                console.log(err)
+                return res.json({"msg":"errr"})
             }
-            return res.json({status:"success",msg:"Successfull insertion"})
+            const allowedColumns= result.map((ress)=> ress.Field)
+            const columns= Object.keys(req.body)
+            if(columns.length ==0 || columns.some(col=>{
+                !allowedColumns.includes(col) || col !== id
+            })){
+                return res.json({"msg":"invalid fields"})
+            }
+            const values= columns.map((col)=>req.body[col])
+            const sql= `insert into students (${columns.map(c=>(`\`${c}\``))}) values (${values.map(c=>"?").join(", ")})`
+            
+            //continue here
         })
     })
 
@@ -165,5 +173,38 @@ app.delete("/deletestudent/:id",(req,res)=>{
             return res.json({msg:"err while deleting the record"})
         }
         return res.json({msg:"Record deletion successfull"})
+    })
+})
+
+app.post("/addnewfield",(req,res)=>{
+    const {field,type}=req.body;
+    const sql =`alter table student add ${field} ${type};`
+    db.query(sql,(err)=>{
+        if(err){
+            console.log(err)
+            return res.json({"msg":"err while adding new filed"})
+        }
+        return res.json({"msg":"field added successfully"})
+    })
+})
+
+app.get("/getcolumnname",(req,res)=>{
+    db.query("show columns from student",(err,result)=>{
+        if(err){
+            console.log(err);
+            return res.json({"msg":"Error while fetching the table details"});
+        }
+        return res.send(result);
+    })
+})
+app.delete("/deleteField",(req,res)=>{
+    const {field}=req.body;
+    const sql=`alter table student drop column ${field}`;
+    db.query(sql,(err)=>{
+        if(err){
+            console.log(err);
+            return res.json({"msg":"Some error while deleting a column"})
+        }
+        return res.json({"msg":"Deletion Done"})
     })
 })
