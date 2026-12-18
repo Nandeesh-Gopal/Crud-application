@@ -39,9 +39,6 @@ export default function Student(){
             [name]:value
         }))
     }
-    useEffect(()=>{
-        console.log(formData)
-    },[formData])
     // useEffect is used for handling the sideEffects like fetching the data
     useEffect(() => { 
         async function fetchStudents() {
@@ -70,7 +67,7 @@ export default function Student(){
     // Adding the Student Data below function handles adding the student data into the database, and also handles in editing the record
     async function handlesubmit(e) {
         e.preventDefault();
-
+        console.log(formData);
         const url = editId
             ? `${import.meta.env.VITE_url}/updateStudent/${editId}`
             : `${import.meta.env.VITE_url}/addStudent`;
@@ -99,7 +96,7 @@ export default function Student(){
             const updatedStudents = await response.json();
 
             setStudents(updatedStudents);
-
+            setFormData({})
             setname("");
             setage(0);
             setdept("");
@@ -169,6 +166,12 @@ export default function Student(){
             const data2= await res1.json();
             setFields(data2);
             
+    }
+    function handleEdit(student){
+        setEditID(student.id);
+        const {id, ...studentData}=student;
+        setFormData(studentData);
+        setstate(true);
     }
     return(
         <div>
@@ -248,7 +251,7 @@ export default function Student(){
                     <TableRow>
                         {
                             fields.map((curr)=>{
-                                 return <TableCell>{curr.Field}</TableCell>
+                                 return <TableCell key={curr.Field}>{curr.Field}</TableCell>
                             })
                         }
                     </TableRow>
@@ -260,7 +263,7 @@ export default function Student(){
                                 fields.map((curr)=>{
                                     const sample=curr.Field;
                                     return(
-                                        <TableCell>{student[sample]}</TableCell>
+                                        <TableCell key={curr.Field}>{student[sample]}</TableCell>
                                     )
                                 })
                             }
